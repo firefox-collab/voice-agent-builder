@@ -3,7 +3,7 @@
 import ShaderBackground from './components/ShaderBackground'
 import Accordion from './components/ui/Accordion'
 import VapiDemoButton from './components/VapiDemoButton'
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -15,6 +15,14 @@ export default function Home() {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState('idle')
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  const handleWatchDemo = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    const el = document.getElementById('demo')
+    el?.scrollIntoView({ behavior: 'smooth' })
+    videoRef.current?.play()
+  }
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -103,51 +111,58 @@ export default function Home() {
         )}
       </nav>
 
-      <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8" style={{ zIndex: 1 }}>
-        <div className="max-w-7xl mx-auto relative">
-          <div className="text-center max-w-4xl mx-auto">
-            <div className="inline-flex items-center bg-primary-50 text-primary-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
-              <span className="w-2 h-2 bg-primary-500 rounded-full mr-2 animate-pulse"></span>
-              Built for Philippine Small Businesses
-            </div>
+      <section className="relative mt-16 min-h-[calc(100vh-4rem)] flex items-center px-4 sm:px-6 lg:px-8 py-8" style={{ zIndex: 1 }}>
+        <div className="max-w-7xl mx-auto relative w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
 
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 text-balance">
-              Your 24/7 Voice Assistant,<br />
-              <span className="text-primary-600">Ready in 5 Minutes</span>
-            </h1>
+            {/* Text content */}
+            <div className="text-center lg:text-left">
+              <div className="inline-flex items-center bg-primary-50 text-primary-700 px-4 py-2 rounded-full text-sm font-medium mb-4">
+                <span className="w-2 h-2 bg-primary-500 rounded-full mr-2 animate-pulse"></span>
+                Built for Philippine Small Businesses
+              </div>
 
-            <p className="text-xl md:text-2xl text-gray-600 mb-12 max-w-3xl mx-auto">
-              No coding required. No expensive setup. Just choose your industry, customize, and launch your AI voice agent that handles calls while you focus on growing your business.
-            </p>
+              <h1 className="text-4xl md:text-5xl xl:text-6xl font-bold text-gray-900 mb-4 text-balance">
+                Your 24/7 Voice Assistant,<br />
+                <span className="text-primary-600">Ready in 5 Minutes</span>
+              </h1>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-              <a href="#cta" className="bg-primary-700 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-primary-800 transition-all shadow-lg hover:shadow-2xl transform hover:-translate-y-1 w-full sm:w-auto">
-                Start Your Free Trial
-              </a>
-              <a href="#demo" className="bg-white/90 backdrop-blur-sm border-2 border-primary-200 text-gray-700 px-8 py-4 rounded-lg text-lg font-semibold hover:border-primary-600 hover:text-primary-600 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-1 w-full sm:w-auto">
-                Watch Demo
-              </a>
-            </div>
+              <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-xl mx-auto lg:mx-0">
+                No coding required. No expensive setup. Just choose your industry, customize, and launch your AI voice agent that handles calls while you focus on growing your business.
+              </p>
 
-            <div className="text-sm text-gray-500">
-              No credit card required • 30-day free trial • Cancel anytime
-            </div>
-          </div>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center mb-5">
+                <a href="#cta" className="bg-primary-700 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-primary-800 transition-all shadow-lg hover:shadow-2xl transform hover:-translate-y-1 w-full sm:w-auto">
+                  Start Your Free Trial
+                </a>
+                <a href="#demo" onClick={handleWatchDemo} className="bg-white/90 backdrop-blur-sm border-2 border-primary-200 text-gray-700 px-8 py-4 rounded-lg text-lg font-semibold hover:border-primary-600 hover:text-primary-600 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-1 w-full sm:w-auto">
+                  Watch Demo
+                </a>
+              </div>
 
-          <div className="mt-20 relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-primary-100 to-blue-100 rounded-3xl transform rotate-1 opacity-80"></div>
-            <div className="relative bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl p-2 md:p-4 border border-gray-200">
-              <div className="aspect-video bg-black rounded-xl overflow-hidden relative shadow-inner">
-                <video 
-                  controls 
-                  className="w-full h-full object-contain"
-                  preload="metadata"
-                >
-                  <source src="https://www.aicoreitsolutionsph.com/Voice_Agent_product_demo.mp4" type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
+              <div className="text-sm text-gray-500 text-center lg:text-left">
+                No credit card required • 30-day free trial • Cancel anytime
               </div>
             </div>
+
+            {/* Video */}
+            <div id="demo" className="relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-primary-100 to-blue-100 rounded-3xl transform rotate-1 opacity-80"></div>
+              <div className="relative bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl p-2 md:p-3 border border-gray-200">
+                <div className="aspect-video bg-black rounded-xl overflow-hidden relative shadow-inner">
+                  <video
+                    ref={videoRef}
+                    controls
+                    className="w-full h-full object-contain"
+                    preload="metadata"
+                  >
+                    <source src="/AIcore-Product-Demo.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
